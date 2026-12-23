@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_event_attendees" model="ir.ui.view">
+        <field name="name">sale.order.form.event.attendees</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="event_sale.sale_order_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='order_lines']" position="after">
+                <page string="Eventos" name="event_attendees"
+                      groups="event.group_event_registration_desk"
+                      invisible="state not in ('sale', 'cancel') or (state == 'cancel' and not attendee_ids)">
+                    <field name="has_attendee_events" invisible="1"/>
+                    <field name="attendee_event_ids" invisible="1"/>
+                    <field name="next_attendee_event_id" invisible="1"/>
+                    <field name="attendee_ids" nolabel="1" readonly="state != 'sale'"
+                           context="{
+                               'sale_order_attendees': True,
+                               'default_partner_id': partner_id,
+                               'default_event_id': next_attendee_event_id,
+                           }">
+                        <tree editable="bottom" delete="0" decoration-muted="state == 'cancel'">
+                            <field name="create_date" string="Creado en" readonly="1"/>
+                            <field name="partner_id" string="Contacto" readonly="1"/>
+                            <field name="attendee_partner_id" required="1"
+                                   readonly="state in ('done', 'cancel')"/>
+                            <field name="email" string="Correo electrónico"
+                                   readonly="state in ('done', 'cancel')"/>
+                            <field name="event_id" string="Evento" required="1"
+                                   readonly="state in ('done', 'cancel')"
+                                   options="{'no_create': True}"
+                                   domain="[('id', 'in', parent.attendee_event_ids)] if parent.has_attendee_events else ['|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]"/>
+                            <field name="event_ticket_id" string="Entrada" readonly="1" optional="hide"/>
+                            <field name="sale_order_name" readonly="1"/>
+                            <field name="state" string="Estado" readonly="1" widget="badge"
+                                   decoration-info="state == 'draft'"
+                                   decoration-success="state in ('open', 'done')"
+                                   decoration-muted="state == 'cancel'"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
