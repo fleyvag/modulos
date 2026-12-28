@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="marketing_domain_view_form_contact" model="ir.ui.view">
+        <field name="name">marketing.domain.view.form</field>
+        <field name="model">marketing.domain</field>
+        <field name="arch" type="xml">
+            <form string="Filtro">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="Nombre del filtro"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="model_id"
+                               options="{'no_create_edit': True, 'no_create': True, 'no_open': True}"
+                               invisible="1"/>
+                        <field name="model_name" invisible="1"/>
+                        <field name="domain" widget="domain"
+                               options="{'model': 'model_name'}"/>
+                    </group>
+                    <notebook>
+                        <page string="Contactos">
+                            <field name="res_partner_ids" readonly="1">
+                                <tree string="Contactos">
+                                    <field name="display_name"/>
+                                    <field name="email"/>
+                                    <field name="phone"/>
+                                    <field name="city"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="marketing_domain_view_tree_contact" model="ir.ui.view">
+        <field name="name">marketing.domain.view.tree</field>
+        <field name="model">marketing.domain</field>
+        <field name="arch" type="xml">
+            <tree string="Filtro de contacto">
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="domain"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="marketing_domain_action" model="ir.actions.act_window">
+        <field name="name">Filtro de contacto</field>
+        <field name="res_model">marketing.domain</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="marketing_domain_action_tree" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">tree</field>
+        <field name="act_window_id" ref="marketing_domain_action"/>
+        <field name="view_id" ref="marketing_domain_view_tree_contact"/>
+    </record>
+    <record id="marketing_domain_action_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="act_window_id" ref="marketing_domain_action"/>
+        <field name="view_id" ref="marketing_domain_view_form_contact"/>
+    </record>
+
+    <menuitem id="marketing_domain_menu_contact"
+              name="Filtro de contacto"
+              parent="management_menu_contact"
+              action="marketing_domain_action"
+              sequence="1"/>
+</odoo>

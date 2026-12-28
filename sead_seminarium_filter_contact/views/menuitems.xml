@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="management_menu_contact"
+              name="Gestion de Contactos"
+              parent="contacts.menu_contacts"
+              sequence="3"/>
+</odoo>
