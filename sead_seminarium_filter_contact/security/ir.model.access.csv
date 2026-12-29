@@ -1,2 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_marketing_domain_user,marketing.domain.user,model_marketing_domain,base.group_user,1,1,1,1
+access_marketing_domain_conversion_salesman,marketing.domain.conversion.salesman,model_marketing_domain_conversion,sales_team.group_sale_salesman,1,0,0,0
+access_marketing_domain_convert_salesman,marketing.domain.convert.salesman,model_marketing_domain_convert,sales_team.group_sale_salesman,1,1,1,1
+access_event_registration_type_salesman,event.registration.type.salesman,sead_registro_tipo.model_event_registration_type,sales_team.group_sale_salesman,1,0,0,0

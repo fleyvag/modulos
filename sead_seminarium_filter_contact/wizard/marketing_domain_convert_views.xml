@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="marketing_domain_convert_view_form" model="ir.ui.view">
+        <field name="name">marketing.domain.convert.form</field>
+        <field name="model">marketing.domain.convert</field>
+        <field name="arch" type="xml">
+            <form string="Convertir en oportunidades">
+                <field name="can_assign" invisible="1"/>
+                <group>
+                    <field name="filter_id"/>
+                    <field name="type_mode" widget="radio"/>
+                    <field name="registration_type_ids" widget="many2many_checkboxes"
+                           invisible="type_mode != 'selected'"/>
+                    <field name="event_id" options="{'no_create': True}"/>
+                    <field name="user_id" readonly="not can_assign" force_save="1"
+                           options="{'no_create': True}"/>
+                    <field name="team_id" options="{'no_create': True}"/>
+                    <field name="attendee_count"/>
+                </group>
+                <p class="text-muted">
+                    Se crea una sola oportunidad por persona, por lo que pueden ser menos que los
+                    asistentes encontrados. El proceso sigue en segundo plano aunque cierre la página.
+                </p>
+                <footer>
+                    <button name="action_confirm" type="object" string="Crear oportunidades"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
